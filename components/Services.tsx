@@ -2,18 +2,20 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   ChevronDown,
+  ChevronRight,
   Eye,
   Crown,
   RefreshCw,
   Sparkles,
-  Flower2,
   Heart,
   Clock3,
   ScanFace,
   WandSparkles,
 } from "lucide-react";
+import FadeIn from "./FadeIn";
 
 const bookingUrl =
   "https://www.bokadirekt.se/places/dianabeauty-52970#services";
@@ -22,80 +24,303 @@ const categories = [
   {
     title: "Nytt set fransförlängning",
     subtitle: "Framhäv dina ögon med fransar anpassade efter din stil.",
+    image: "/images/lash-extensions.webp",
+    imageAlt: "Fransförlängning med fylliga fransar",
     icon: Eye,
     services: [
-      { name: "Mega volymfransar – nytt set", price: "935 kr", oldPrice: "1 100 kr", time: "125 min", description: "Flera tunna fransar appliceras på varje naturlig frans för en extra fyllig och dramatisk look.", campaign: true },
-      { name: "Volymfransar – nytt set", price: "850 kr", oldPrice: "1 000 kr", time: "120 min", description: "Volym, längd och en intensivare blick. Anpassas efter önskad längd, tjocklek och böjning.", campaign: true },
-      { name: "Mixfransar – nytt set", price: "765 kr", oldPrice: "900 kr", time: "120 min", description: "En kombination av singel- och volymfransar för en naturlig men fyllig look.", campaign: true },
-      { name: "Singelfransar – nytt set", price: "680 kr", oldPrice: "800 kr", time: "90 min", description: "En syntetisk frans appliceras på varje naturlig frans för ett elegant och naturligt resultat.", campaign: true },
-      { name: "Wispy Lashes / Wet Look – nytt set", price: "893 kr", oldPrice: "1 050 kr", time: "120 min", description: "Markerad Wispy-effekt med volym- och singelfransar.", campaign: true },
-      { name: "Borttagning + nytt set volymfransar", price: "935 kr", oldPrice: "1 100 kr", time: "145 min", campaign: true },
-      { name: "Borttagning + nytt set mixfransar", price: "850 kr", oldPrice: "1 000 kr", time: "145 min", campaign: true },
-      { name: "Borttagning + nytt set singelfransar", price: "765 kr", oldPrice: "900 kr", time: "130 min", campaign: true },
-      { name: "Borttagning + Wispy Lashes", price: "978 kr", oldPrice: "1 150 kr", time: "145 min", campaign: true },
-      { name: "Borttagning + Mega volymfransar", price: "1 020 kr", oldPrice: "1 200 kr", time: "150 min", campaign: true },
-      { name: "Borttagning av fransar", price: "250 kr", time: "30 min" },
+      {
+        name: "Mega volymfransar – nytt set",
+        price: "1 100 kr",
+        time: "125 min",
+        description:
+          "Flera tunna fransar appliceras på varje naturlig frans för en extra fyllig och dramatisk look.",
+      },
+      {
+        name: "Volymfransar – nytt set",
+        price: "1 000 kr",
+        time: "120 min",
+        description:
+          "Volym, längd och en intensivare blick. Anpassas efter önskad längd, tjocklek och böjning.",
+      },
+      {
+        name: "Mixfransar – nytt set",
+        price: "900 kr",
+        time: "120 min",
+        description:
+          "En kombination av singel- och volymfransar för en naturlig men fyllig look.",
+      },
+      {
+        name: "Singelfransar – nytt set",
+        price: "800 kr",
+        time: "90 min",
+        description:
+          "En syntetisk frans appliceras på varje naturlig frans för ett elegant och naturligt resultat.",
+      },
+      {
+        name: "Wispy Lashes / Wet Look – nytt set",
+        price: "1 050 kr",
+        time: "120 min",
+        description:
+          "Markerad Wispy-effekt med volym- och singelfransar.",
+      },
+      {
+        name: "Borttagning + nytt set volymfransar",
+        price: "1 100 kr",
+        time: "145 min",
+      },
+      {
+        name: "Borttagning + nytt set mixfransar",
+        price: "1 000 kr",
+        time: "145 min",
+      },
+      {
+        name: "Borttagning + nytt set singelfransar",
+        price: "900 kr",
+        time: "130 min",
+      },
+      {
+        name: "Borttagning + Wispy Lashes",
+        price: "1 150 kr",
+        time: "145 min",
+      },
+      {
+        name: "Borttagning + Mega volymfransar",
+        price: "1 200 kr",
+        time: "150 min",
+      },
+      {
+        name: "Borttagning av fransar",
+        price: "250 kr",
+        time: "30 min",
+      },
     ],
   },
   {
     title: "Paket – Fransförlängning + Brow Lift",
     subtitle: "Kombinera vackra fransar med välformade bryn.",
+    image: "/images/lash-brow-package.webp",
+    imageAlt: "Fransar och välformade bryn",
     icon: Crown,
     services: [
-      { name: "Brow Lift + volymfransar", price: "1 275 kr", oldPrice: "1 500 kr", time: "145 min", campaign: true },
-      { name: "Brow Lift + nytt set mixfransar", price: "1 190 kr", oldPrice: "1 400 kr", time: "145 min", campaign: true },
-      { name: "Brow Lift + nytt set singelfransar", price: "1 105 kr", oldPrice: "1 300 kr", time: "125 min", campaign: true },
+      {
+        name: "Brow Lift + volymfransar",
+        price: "1 500 kr",
+        time: "145 min",
+      },
+      {
+        name: "Brow Lift + nytt set mixfransar",
+        price: "1 400 kr",
+        time: "145 min",
+      },
+      {
+        name: "Brow Lift + nytt set singelfransar",
+        price: "1 300 kr",
+        time: "125 min",
+      },
     ],
   },
   {
     title: "Påfyllning av fransförlängning",
     subtitle: "Behåll dina fransar fina och fylliga mellan behandlingarna.",
+    image: "/images/lash-refill.webp",
+    imageAlt: "Applicering av fransförlängning",
     icon: RefreshCw,
     services: [
-      { name: "Påfyllning inom 3 veckor – Mega volym", price: "800 kr", time: "75 min", description: "Stor påfyllning inom 3 veckor. Om du har tappat en större mängd räknas det som ett nytt set." },
-      { name: "Quickfix – fransförlängning", price: "450 kr", time: "30 min", description: "För mindre luckor inom max 10 dagar från senaste behandlingen. Ingen rensning av gamla fransar ingår." },
-      { name: "Påfyllning inom 3 veckor – Volymfransar", price: "700 kr", time: "60 min", description: "Stor påfyllning inom 3 veckor. Om du har tappat en större mängd räknas det som ett nytt set." },
-      { name: "Påfyllning inom 3 veckor – Mixfransar", price: "600 kr", time: "60 min", description: "Påfyllning inom 3 veckor. Om du har tappat en större mängd räknas det som ett nytt set." },
-      { name: "Wispy Lashes / Wet Look – påfyllning", price: "650 kr", time: "60 min", description: "Påfyllning inom 3 veckor." },
-      { name: "Påfyllning inom 3 veckor – Singelfransar", price: "550 kr", time: "50 min", description: "Stor påfyllning inom 3 veckor. Om du har tappat en större mängd räknas det som ett nytt set." },
+      {
+        name: "Påfyllning inom 3 veckor – Mega volym",
+        price: "800 kr",
+        time: "75 min",
+        description:
+          "Stor påfyllning inom 3 veckor. Om du har tappat en större mängd räknas det som ett nytt set.",
+      },
+      {
+        name: "Quickfix – fransförlängning",
+        price: "450 kr",
+        time: "30 min",
+        description:
+          "För mindre luckor inom max 10 dagar från senaste behandlingen. Ingen rensning av gamla fransar ingår.",
+      },
+      {
+        name: "Påfyllning inom 3 veckor – Volymfransar",
+        price: "700 kr",
+        time: "60 min",
+        description:
+          "Stor påfyllning inom 3 veckor. Om du har tappat en större mängd räknas det som ett nytt set.",
+      },
+      {
+        name: "Påfyllning inom 3 veckor – Mixfransar",
+        price: "600 kr",
+        time: "60 min",
+        description:
+          "Påfyllning inom 3 veckor. Om du har tappat en större mängd räknas det som ett nytt set.",
+      },
+      {
+        name: "Wispy Lashes / Wet Look – påfyllning",
+        price: "650 kr",
+        time: "60 min",
+        description: "Påfyllning inom 3 veckor.",
+      },
+      {
+        name: "Påfyllning inom 3 veckor – Singelfransar",
+        price: "550 kr",
+        time: "50 min",
+        description:
+          "Stor påfyllning inom 3 veckor. Om du har tappat en större mängd räknas det som ett nytt set.",
+      },
     ],
   },
   {
-    title: "Lash Lift & Brow Lift",
+    title: "Korean Lash Lift & Brow Lift",
     subtitle: "Lyft fram dina naturliga fransar och bryn.",
+    image: "/images/korean-lash-lift.webp",
+    imageAlt: "Naturligt böjda och lyfta ögonfransar",
     icon: ScanFace,
     services: [
-      { name: "Kombobehandling Lash & Brow Lift", price: "1 250 kr", time: "80 min", description: "Brow Lift och Lash Lift inklusive keratinbehandling, trådning av bryn och fransfärg." },
-      { name: "Lash Lift borttagning / avslappning", price: "200 kr", time: "15 min", description: "Korrigering av ett tidigare Lash Lift. Böjen kan tas bort helt eller mjukas upp efter bedömning." },
-      { name: "Korean Lash Lift inkl. färg av fransar", price: "723 kr", oldPrice: "850 kr", time: "80 min", description: "Definierat lyft, vacker böj och noggrann separation. Fransfärgning och vårdande avslutning ingår.", campaign: true },
-      { name: "Korean Lash Lift", price: "680 kr", oldPrice: "800 kr", time: "70 min", description: "Koreanskt Lash Lift med definierat lyft, vacker böj och vårdande avslutning.", campaign: true },
-      { name: "Korean Lash & Brow Lift inkl. färg och mask", price: "1 148 kr", oldPrice: "1 350 kr", time: "90 min", description: "Lash Lift och Brow Lift med färgning, brynformning och återfuktande mask.", campaign: true },
-      { name: "Brow Lift inkl. keratin och trådning", price: "595 kr", oldPrice: "700 kr", time: "45 min", description: "Brow Lift med keratinbehandling och trådning.", campaign: true },
-      { name: "Brow Lift inkl. trådning och färg av bryn", price: "638 kr", oldPrice: "750 kr", time: "60 min", description: "Brow Lift med trådning, färgning och keratinbehandling.", campaign: true },
-      { name: "Lash Lift inkl. keratin och fransfärg", price: "750 kr", time: "60 min", description: "Lash Lift med keratinbehandling och fransfärg." },
-      { name: "Lash Lift inkl. keratinbehandling", price: "700 kr", time: "60 min", description: "Ger ögonfransarna en naturlig böjning och ett lyft som vanligtvis håller i 6–8 veckor." },
-      { name: "Trådning av bryn inkl. färgning av bryn/fransar", price: "450 kr", time: "45 min" },
+      {
+        name: "Kombobehandling Lash & Brow Lift",
+        price: "1 250 kr",
+        time: "80 min",
+        description:
+          "Brow Lift och Lash Lift inklusive keratinbehandling, trådning av bryn och fransfärg.",
+      },
+      {
+        name: "Lash Lift borttagning / avslappning",
+        price: "200 kr",
+        time: "15 min",
+        description:
+          "Korrigering av ett tidigare Lash Lift. Böjen kan tas bort helt eller mjukas upp efter bedömning.",
+      },
+      {
+        name: "Korean Lash Lift inkl. färg av fransar",
+        price: "850 kr",
+        time: "80 min",
+        description:
+          "Definierat lyft, vacker böj och noggrann separation. Fransfärgning och vårdande avslutning ingår.",
+      },
+      {
+        name: "Korean Lash Lift",
+        price: "800 kr",
+        time: "70 min",
+        description:
+          "Koreanskt Lash Lift med definierat lyft, vacker böj och vårdande avslutning.",
+      },
+      {
+        name: "Korean Lash & Brow Lift inkl. färg och mask",
+        price: "1 350 kr",
+        time: "90 min",
+        description:
+          "Lash Lift och Brow Lift med färgning, brynformning och återfuktande mask.",
+      },
+      {
+        name: "Brow Lift inkl. keratin och trådning",
+        price: "700 kr",
+        time: "45 min",
+        description: "Brow Lift med keratinbehandling och trådning.",
+      },
+      {
+        name: "Brow Lift inkl. trådning och färg av bryn",
+        price: "750 kr",
+        time: "60 min",
+        description:
+          "Brow Lift med trådning, färgning och keratinbehandling.",
+      },
+      {
+        name: "Lash Lift inkl. keratin och fransfärg",
+        price: "750 kr",
+        time: "60 min",
+        description: "Lash Lift med keratinbehandling och fransfärg.",
+      },
+      {
+        name: "Lash Lift inkl. keratinbehandling",
+        price: "700 kr",
+        time: "60 min",
+        description:
+          "Ger ögonfransarna en naturlig böjning och ett lyft som vanligtvis håller i 6–8 veckor.",
+      },
+      {
+        name: "Trådning av bryn inkl. färgning av bryn/fransar",
+        price: "450 kr",
+        time: "45 min",
+      },
+    ],
+  },
+  {
+    title: "Brow Lift",
+    subtitle: "Lyft, forma och ge dina bryn en fylligare och mer välvårdad look.",
+    image: "/images/brow-lift.webp",
+    imageAlt: "Välformade och naturliga ögonbryn",
+    icon: ScanFace,
+    services: [
+      {
+        name: "Brow Lift inkl. keratin och trådning",
+        price: "700 kr",
+        time: "45 min",
+        description: "Brow Lift med keratinbehandling och trådning.",
+      },
+      {
+        name: "Brow Lift inkl. trådning och färg av bryn",
+        price: "750 kr",
+        time: "60 min",
+        description:
+          "Brow Lift med trådning, färgning och keratinbehandling.",
+      },
     ],
   },
   {
     title: "Trådning & färgning",
     subtitle: "Forma och framhäv dina bryn och fransar.",
+    image: "/images/brow-threading.webp",
+    imageAlt: "Trådning och formning av ögonbryn",
     icon: WandSparkles,
     services: [
-      { name: "Trådning av bryn och färgning", price: "400 kr", time: "25 min" },
-      { name: "Trådning av hela ansiktet", price: "350 kr", time: "30 min" },
-      { name: "Trådning av bryn", price: "300 kr", time: "30 min" },
-      { name: "Färgning av fransar", price: "200 kr", time: "20 min" },
-      { name: "Kombobehandling – trådning och färgning", price: "400 kr", time: "40 min", description: "Trådning av hela ansiktet inklusive färgning av fransar och bryn." },
-      { name: "Trådning överläpp", price: "100 kr", time: "10 min" },
+      {
+        name: "Trådning av bryn och färgning",
+        price: "400 kr",
+        time: "25 min",
+      },
+      {
+        name: "Trådning av hela ansiktet",
+        price: "350 kr",
+        time: "30 min",
+      },
+      {
+        name: "Trådning av bryn",
+        price: "300 kr",
+        time: "30 min",
+      },
+      {
+        name: "Färgning av fransar",
+        price: "200 kr",
+        time: "20 min",
+      },
+      {
+        name: "Kombobehandling – trådning och färgning",
+        price: "400 kr",
+        time: "40 min",
+        description:
+          "Trådning av hela ansiktet inklusive färgning av fransar och bryn.",
+      },
+      {
+        name: "Trådning överläpp",
+        price: "100 kr",
+        time: "10 min",
+      },
     ],
   },
   {
     title: "Massage",
     subtitle: "En stund för avkoppling och återhämtning.",
+    image: "/images/facial-massage.webp",
+    imageAlt: "Avkopplande ansiktsmassage",
     icon: Heart,
     services: [
-      { name: "Skalp + ansiktsmassage", price: "600 kr", time: "45 min", description: "Massage av hårbotten med händer och redskap som stimulerar blodcirkulationen och löser upp spänningar. Avslutas med en lätt ansiktsmassage med olja." },
+      {
+        name: "Skalp + ansiktsmassage",
+        price: "600 kr",
+        time: "45 min",
+        description:
+          "Massage av hårbotten med händer och redskap som stimulerar blodcirkulationen och löser upp spänningar. Avslutas med en lätt ansiktsmassage med olja.",
+      },
     ],
   },
 ];
@@ -103,24 +328,40 @@ const categories = [
 type Service = {
   name: string;
   price: string;
-  oldPrice?: string;
   time: string;
   description?: string;
-  campaign?: boolean;
 };
+
+function BookingButton({
+  label = "Boka din tid",
+}: {
+  label?: string;
+}) {
+  return (
+    <a
+      href={bookingUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group inline-flex items-center justify-center gap-2 rounded-full border border-[#C7A45B] bg-gradient-to-b from-[#302419] to-[#100D09] px-4 py-2.5 text-white shadow-[0_2px_12px_rgba(177,139,56,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E3C77F] hover:from-[#403020] hover:to-[#191109] hover:shadow-[0_3px_18px_rgba(177,139,56,0.3)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#C7A45B] motion-reduce:transition-none"
+    >
+      <span className="flex flex-col items-center text-[9px] font-semibold uppercase leading-[1.35] tracking-[0.12em] sm:text-[10px]">
+        <span>{label}</span>
+        <span className="font-normal tracking-[0.1em]">
+          via Bokadirekt
+        </span>
+      </span>
+
+      <ChevronRight className="h-4 w-4 shrink-0 text-[#D8B96E] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none" />
+    </a>
+  );
+}
 
 function ServiceCard({ service }: { service: Service }) {
   return (
-    <article className="flex h-full flex-col rounded-xl border border-[#D4AF37]/30 bg-white p-5 shadow-sm transition duration-300 hover:border-[#B18B38] hover:shadow-md md:p-6">
+    <article className="group flex h-full flex-col rounded-xl border border-[#D4AF37]/30 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#B18B38] hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
       <div className="flex-1">
-        {service.campaign && (
-          <span className="mb-3 inline-block rounded-full bg-[#B18B38]/15 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#96732D]">
-            Kampanj till 30 november 2026
-          </span>
-        )}
-
         <div className="flex items-start gap-2">
-          <Sparkles className="mt-1 h-5 w-5 shrink-0 text-[#B18B38]" />
+          <Sparkles className="mt-1 h-5 w-5 shrink-0 text-[#B18B38] transition-transform duration-300 group-hover:rotate-12 motion-reduce:transform-none motion-reduce:transition-none" />
           <h3 className="text-base font-semibold leading-7 text-[#292521] md:text-lg">
             {service.name}
           </h3>
@@ -133,33 +374,21 @@ function ServiceCard({ service }: { service: Service }) {
         )}
       </div>
 
-      <div className="mt-5 flex items-end justify-between gap-3 border-t border-[#E5DCCB] pt-4">
+      <div className="mt-5 flex flex-wrap items-end justify-between gap-3 border-t border-[#E5DCCB] pt-4">
         <div>
           <p className="flex items-center gap-2 text-sm text-[#625B52]">
             <Clock3 className="h-4 w-4 shrink-0 text-[#B18B38]" />
             {service.time}
           </p>
 
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            {service.oldPrice && (
-              <span className="text-sm text-gray-400 line-through">
-                {service.oldPrice}
-              </span>
-            )}
+          <div className="mt-2">
             <span className="text-lg font-bold text-[#A8873E]">
               {service.price}
             </span>
           </div>
         </div>
 
-        <a
-          href={bookingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 rounded-full border border-[#B18B38] px-5 py-2.5 text-sm font-semibold text-[#292521] transition hover:bg-[#B18B38] hover:text-white"
-        >
-          Boka
-        </a>
+        <BookingButton label="Boka" />
       </div>
     </article>
   );
@@ -171,106 +400,127 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="bg-[#FAF8F3] px-4 py-12 md:px-6 md:py-16"
+      className="relative overflow-hidden bg-[#FAF8F3] px-4 py-12 md:px-6 md:py-16"
     >
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-10 text-center">
-          <h2 className="font-serif text-3xl leading-tight text-[#292521] md:text-4xl">
-            Våra behandlingar
-          </h2>
+      <div className="pointer-events-none absolute -left-40 top-40 h-80 w-80 rounded-full bg-[#E8D5B4]/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-[#E8D5B4]/20 blur-3xl" />
 
-          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-[#625B52]">
-            Välj en kategori för att se behandlingar, priser och behandlingstider.
-          </p>
+      <div className="relative mx-auto max-w-7xl">
+        <FadeIn>
+          <div className="mb-10 text-center">
+            <div className="mx-auto mb-4 h-px w-16 bg-[#B18B38]" />
 
-          <div className="mx-auto mt-5 h-px w-16 bg-[#B18B38]" />
-        </div>
+            <h2 className="font-serif text-3xl leading-tight text-[#292521] md:text-5xl">
+              Våra behandlingar
+            </h2>
 
-        <div className="space-y-4">
+            <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-[#625B52] md:text-lg">
+              Välj en kategori för att se behandlingar, priser och behandlingstider.
+            </p>
+
+            <div className="mx-auto mt-5 h-px w-16 bg-[#B18B38]" />
+          </div>
+        </FadeIn>
+
+        <div className="space-y-3 md:space-y-4">
           {categories.map((category, index) => {
             const isOpen = openCategory === index;
             const CategoryIcon = category.icon;
             const panelId = `service-category-${index}`;
 
             return (
-              <div
-                key={category.title}
-                id={index === 0 ? "lash-extensions" : undefined}
-                className="overflow-hidden rounded-xl border border-[#D4AF37]/30 bg-[#F2EBDD]"
-              >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() =>
-                    setOpenCategory(isOpen ? null : index)
-                  }
-                  className="flex w-full items-center justify-between gap-4 px-4 py-5 text-left transition hover:bg-[#EDE3D1] sm:px-5 md:px-6 md:py-6"
+              <FadeIn key={category.title} distance={12} duration={500}>
+                <div
+                  id={index === 0 ? "lash-extensions" : undefined}
+                  className="overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-r from-[#FFFDF9] via-[#F8F1E6] to-[#F2E6D3] shadow-[0_3px_12px_rgba(90,65,35,0.06)] transition-all duration-300 hover:border-[#B18B38]/70 hover:shadow-[0_6px_20px_rgba(90,65,35,0.10)] motion-reduce:transition-none"
                 >
-                  <span className="flex min-w-0 items-center gap-3 md:gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/40 bg-white md:h-14 md:w-14">
-                      <CategoryIcon className="h-6 w-6 text-[#A8873E]" />
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() =>
+                      setOpenCategory(isOpen ? null : index)
+                    }
+                    className="group flex w-full items-center gap-3 p-3 text-left transition-colors duration-300 hover:bg-[#F0E5D3]/50 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#A8873E] sm:gap-4 sm:p-4 md:gap-6 md:p-5 motion-reduce:transition-none"
+                  >
+                    <span className="relative h-[88px] w-[104px] shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/40 shadow-sm sm:h-[100px] sm:w-[150px] md:h-[110px] md:w-[250px]">
+                      <Image
+                        src={category.image}
+                        alt={category.imageAlt}
+                        fill
+                        sizes="(max-width: 640px) 104px, (max-width: 768px) 150px, 250px"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
+                      />
                     </span>
 
-                    <span className="min-w-0">
-                      <span className="block font-serif text-lg leading-snug text-[#96732D] md:text-xl">
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-serif text-base font-semibold leading-snug text-[#292521] sm:text-lg md:text-2xl">
                         {category.title}
                       </span>
-                      <span className="mt-2 block text-sm leading-6 text-[#625B52] md:text-base">
+
+                      <span className="mt-1.5 block text-xs leading-5 text-[#625B52] sm:text-sm md:text-base md:leading-6">
                         {category.subtitle}
                       </span>
-                      <span className="mt-1.5 block text-xs text-[#81786D] md:text-sm">
+
+                      <span className="mt-1.5 block text-[10px] font-medium uppercase tracking-[0.08em] text-[#A8873E] sm:text-xs">
                         {category.services.length} behandlingar
                       </span>
                     </span>
-                  </span>
 
-                  <ChevronDown
-                    aria-hidden="true"
-                    className={`h-5 w-5 shrink-0 text-[#A8873E] transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
+                    <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#C7A45B] bg-white/70 text-[#A8873E] transition-transform duration-300 group-hover:scale-105 sm:flex md:h-14 md:w-14">
+                      <CategoryIcon className="h-6 w-6 md:h-7 md:w-7" />
+                    </span>
 
-                {isOpen && (
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`h-5 w-5 shrink-0 text-[#6D4821] transition-transform duration-300 ease-out motion-reduce:transition-none ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
                   <div
                     id={panelId}
-                    className="border-t border-[#D4AF37]/30 p-3 md:p-5"
+                    aria-hidden={!isOpen}
+                    inert={!isOpen}
+                    className={`grid transition-[grid-template-rows] duration-500 ease-in-out motion-reduce:transition-none ${
+                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    }`}
                   >
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                      {category.services.map((service) => (
-                        <ServiceCard
-                          key={service.name}
-                          service={service}
-                        />
-                      ))}
+                    <div className="min-h-0 overflow-hidden">
+                      <div className="border-t border-[#D4AF37]/30 bg-white/40 p-3 md:p-5">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                          {category.services.map((service) => (
+                            <ServiceCard
+                              key={service.name}
+                              service={service}
+                            />
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   </div>
-                )}
-              </div>
+                </div>
+              </FadeIn>
             );
           })}
         </div>
 
-        <div className="mt-10 rounded-xl border border-[#D4AF37]/30 bg-[#F2EBDD] px-5 py-9 text-center">
-          <h3 className="font-serif text-2xl text-[#292521] md:text-3xl">
-            Hittar du inte det du söker?
-          </h3>
+        <FadeIn>
+          <div className="mt-10 rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-r from-[#FFFDF9] to-[#F2E6D3] px-5 py-9 text-center shadow-sm transition-shadow duration-300 hover:shadow-md motion-reduce:transition-none">
+            <h3 className="font-serif text-2xl text-[#292521] md:text-3xl">
+              Hittar du inte det du söker?
+            </h3>
 
-          <p className="mt-4 text-base leading-7 text-[#625B52]">
-            Se hela tjänsteutbudet och lediga tider på Bokadirekt.
-          </p>
+            <p className="mt-4 text-base leading-7 text-[#625B52]">
+              Se hela tjänsteutbudet och lediga tider på Bokadirekt.
+            </p>
 
-          <a
-            href={bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-block rounded-md bg-[#B18B38] px-7 py-3.5 text-base font-bold uppercase tracking-wider text-white transition hover:bg-[#96732D]"
-          >
-            Se alla behandlingar
-          </a>
-        </div>
+            <div className="mt-6 flex justify-center">
+              <BookingButton label="Se alla behandlingar" />
+            </div>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

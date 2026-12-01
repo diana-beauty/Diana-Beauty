@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Eye,
 } from "lucide-react";
+import FadeIn from "./FadeIn";
 
 const bookingUrl =
   "https://www.bokadirekt.se/places/dianabeauty-52970";
@@ -109,10 +110,13 @@ export default function Hero() {
 
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/10 via-transparent to-[#21120C]/35" />
 
-      {/* Innehåll */}
+      {/* Innehåll med mjuk introduktionsanimation */}
       <div className="mx-auto flex w-full max-w-7xl items-center px-6 py-10 sm:px-10 md:px-14 lg:py-12">
-        <div className="w-full max-w-[700px]">
-
+        <FadeIn
+          className="w-full max-w-[700px]"
+          duration={700}
+          distance={18}
+        >
           {/* Stor Diana Beauty-logotyp */}
           <div className="mb-5">
             <Image
@@ -168,7 +172,7 @@ export default function Hero() {
             </a>
           </div>
 
-          {/* Större behandlingssymboler */}
+          {/* Behandlingssymboler */}
           <div className="mt-8 grid max-w-[470px] grid-cols-4 border-t border-[#D4AF37]/60 pt-5">
             {services.map((service, index) => {
               const Icon = service.icon;
@@ -189,7 +193,7 @@ export default function Hero() {
               );
             })}
           </div>
-        </div>
+        </FadeIn>
       </div>
     </section>
   );
