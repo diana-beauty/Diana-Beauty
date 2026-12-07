@@ -1,6 +1,7 @@
 
 "use client";
 
+import type { LucideIcon } from "lucide-react";
 import {
   Phone,
   Mail,
@@ -12,7 +13,15 @@ import {
 } from "lucide-react";
 import FadeIn from "./FadeIn";
 
-const contactItems = [
+type ContactItem = {
+  icon: LucideIcon;
+  label: string;
+  value: string;
+  href: string;
+  external?: boolean;
+};
+
+const contactItems: ContactItem[] = [
   {
     icon: Phone,
     label: "Telefon",
@@ -49,7 +58,6 @@ export default function Contact() {
     >
       <div className="min-w-0">
         <FadeIn distance={12} duration={600}>
-          {/* Rubrik */}
           <div>
             <div className="flex items-center gap-2">
               <span className="h-px w-6 bg-[#B18B38]" />
@@ -74,20 +82,16 @@ export default function Contact() {
           </div>
         </FadeIn>
 
-        {/* Kontaktuppgifter */}
         <div className="mt-8 space-y-6">
           {contactItems.map((item) => {
             const Icon = item.icon;
 
             return (
-              <FadeIn
-                key={item.label}
-                distance={10}
-                duration={450}
-              >
+              <FadeIn key={item.label} distance={10} duration={450}>
                 <div className="group flex items-center gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/30 bg-[#B18B38]/5 transition-colors duration-300 group-hover:bg-[#B18B38]/15 motion-reduce:transition-none">
                     <Icon
+                      aria-hidden="true"
                       className="h-4 w-4 text-[#A8873E]"
                       strokeWidth={1.6}
                     />
@@ -116,11 +120,11 @@ export default function Contact() {
             );
           })}
 
-          {/* Besöksadress */}
           <FadeIn distance={10} duration={450}>
             <div className="group flex items-start gap-3">
               <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/30 bg-[#B18B38]/5 transition-colors duration-300 group-hover:bg-[#B18B38]/15 motion-reduce:transition-none">
                 <MapPin
+                  aria-hidden="true"
                   className="h-4 w-4 text-[#A8873E]"
                   strokeWidth={1.6}
                 />
@@ -145,11 +149,11 @@ export default function Contact() {
             </div>
           </FadeIn>
 
-          {/* Öppettider */}
           <FadeIn distance={10} duration={450}>
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/30 bg-[#B18B38]/5">
                 <Clock
+                  aria-hidden="true"
                   className="h-4 w-4 text-[#A8873E]"
                   strokeWidth={1.6}
                 />
@@ -167,7 +171,6 @@ export default function Contact() {
           </FadeIn>
         </div>
 
-        {/* Bokningsknapp */}
         <FadeIn distance={10} duration={500}>
           <a
             href={bookingUrl}

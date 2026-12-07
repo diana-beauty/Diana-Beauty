@@ -9,7 +9,6 @@ const links = [
   { title: "Hem", href: "#hero" },
   { title: "Om Diana", href: "#about" },
   { title: "Behandlingar", href: "#services" },
-  { title: "Galleri", href: "#gallery" },
   { title: "Omdömen", href: "#reviews" },
   { title: "Kontakt", href: "#contact" },
 ];

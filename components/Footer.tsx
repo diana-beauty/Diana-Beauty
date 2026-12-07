@@ -2,14 +2,15 @@
 import Image from "next/image";
 import { Phone, Mail, MapPin, AtSign } from "lucide-react";
 
+
 const links = [
   { title: "Hem", href: "#hero" },
   { title: "Om Diana", href: "#about" },
   { title: "Behandlingar", href: "#services" },
-  { title: "Galleri", href: "#gallery" },
   { title: "Omdömen", href: "#reviews" },
   { title: "Kontakt", href: "#contact" },
 ];
+
 
 const addressUrl =
   "https://www.google.com/maps/search/?api=1&query=Engelbrektsgatan+11%2C+582+21+Link%C3%B6ping";

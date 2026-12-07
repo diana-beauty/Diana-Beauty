@@ -2,7 +2,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
-import Gallery from "@/components/Gallery";
+
 import About from "@/components/About";
 import Reviews from "@/components/Reviews";
 import Contact from "@/components/Contact";
@@ -22,35 +22,27 @@ export default function Home() {
 
           <Services />
 
-          <Gallery />
+         
 
-          {/* Informationssektion */}
-          <section className="border-t border-[#D4AF37]/30">
+          {/* Om Diana – full bredd */}
+          <div className="border-t border-[#D4AF37]/30">
+            <About />
+          </div>
 
-            {/* Om Diana och kontakt */}
-            <div className="grid grid-cols-1 gap-0 lg:grid-cols-2">
+          {/* Kontakt – egen sektion */}
+          <div className="border-t border-[#D4AF37]/30">
+            <Contact />
+          </div>
 
-              <div className="min-w-0 border-b border-[#D4AF37]/30 lg:border-b-0 lg:border-r">
-                <About />
-              </div>
-
-              <div className="min-w-0 border-b border-[#D4AF37]/30 lg:border-b-0">
-                <Contact />
-              </div>
-
-            </div>
-
-            {/* Kundomdömen får en egen bred sektion */}
-            <div className="min-w-0 border-t border-[#D4AF37]/30">
-              <Reviews />
-            </div>
-
-          </section>
+          {/* Kundomdömen */}
+          <div className="border-t border-[#D4AF37]/30">
+            <Reviews />
+          </div>
 
           <Footer />
         </div>
 
-        {/* Bokningspanel – endast på extra breda skärmar */}
+        {/* Bokningspanel – behålls oförändrad */}
         <aside className="sticky top-0 hidden h-screen min-w-0 overflow-y-auto bg-[#080808] p-3 2xl:block">
           <BookingPanel />
         </aside>
