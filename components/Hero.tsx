@@ -1,65 +1,13 @@
 
 import Image from "next/image";
-import type { ReactNode } from "react";
 import {
   CalendarDays,
   ChevronRight,
-  Eye,
 } from "lucide-react";
 import FadeIn from "./FadeIn";
 
 const bookingUrl =
   "https://www.bokadirekt.se/places/dianabeauty-52970";
-
-type IconProps = {
-  className?: string;
-};
-
-type Service = {
-  name: string;
-  icon: (props: IconProps) => ReactNode;
-};
-
-function BrowIcon({ className = "h-9 w-9" }: IconProps) {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" className={className}>
-      <path d="M4 26C11 12 25 8 36 15" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
-      <path d="M8 29C16 20 27 17 35 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity=".8" />
-    </svg>
-  );
-}
-
-function LashLiftIcon({ className = "h-9 w-9" }: IconProps) {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" className={className}>
-      <path
-        d="M20 34V22 M20 22C13 22 9 17 8 11C15 11 19 16 20 22 M20 22C20 14 24 8 31 5C33 13 28 20 20 22 M20 22C14 15 9 12 4 13C6 20 12 23 20 22 M20 22C25 17 31 15 36 17C33 23 27 25 20 22Z"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path d="M12 34H28" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function BrowLiftIcon({ className = "h-9 w-9" }: IconProps) {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" className={className}>
-      <path d="M12 5H6V12M28 5H34V12M6 28V35H12M34 28V35H28" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M11 16C14 13 17 13 20 15M21 15C24 13 27 13 30 16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M13 21H17M23 21H27M15 28C18 31 22 31 25 28" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-const services: Service[] = [
-  { name: "Fransar", icon: ({ className }) => <Eye className={className} /> },
-  { name: "Bryn", icon: BrowIcon },
-  { name: "Lash Lift", icon: LashLiftIcon },
-  { name: "Brow Lift", icon: BrowLiftIcon },
-];
 
 export default function Hero() {
   return (
@@ -83,17 +31,6 @@ export default function Hero() {
 
       <div className="mx-auto flex w-full max-w-7xl items-center px-5 py-12 sm:px-10 md:px-14 lg:py-14">
         <FadeIn className="w-full max-w-[700px]" duration={700} distance={18}>
-          <div className="mb-5">
-            <Image
-              src="/images/diana-beauty-new-logo.webp"
-              alt="Diana Beauty"
-              width={500}
-              height={220}
-              priority
-              className="h-auto w-[190px] object-contain object-left sm:w-[270px] md:w-[290px]"
-            />
-          </div>
-
           <h1 className="font-serif text-[2rem] leading-[1.15] text-white sm:text-5xl md:text-[3.1rem]">
             <span className="block sm:whitespace-nowrap">
               Framhäv din skönhet
@@ -131,25 +68,6 @@ export default function Hero() {
               Våra behandlingar
               <ChevronRight className="h-5 w-5 text-[#E9BD58]" />
             </a>
-          </div>
-
-          <div className="mt-8 grid max-w-[470px] grid-cols-4 border-t border-[#D4AF37]/60 pt-5">
-            {services.map((service, index) => {
-              const Icon = service.icon;
-
-              return (
-                <a
-                  key={service.name}
-                  href="#services"
-                  className={`flex flex-col items-center gap-2 px-1 text-center text-xs text-white transition hover:text-[#F4D47A] sm:px-2 sm:text-sm ${
-                    index !== 0 ? "border-l border-[#D4AF37]/60" : ""
-                  }`}
-                >
-                  <Icon className="h-8 w-8 text-[#E9BD58] sm:h-9 sm:w-9" />
-                  <span>{service.name}</span>
-                </a>
-              );
-            })}
           </div>
         </FadeIn>
       </div>
