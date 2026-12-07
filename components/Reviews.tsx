@@ -33,21 +33,16 @@ export default function Reviews() {
             <div className="flex items-center justify-center gap-3">
               <span className="h-px w-8 bg-[#B18B38]" />
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#96732D]">
-                Kundernas ord
+                KUNDUPPLEVELSER
               </p>
               <span className="h-px w-8 bg-[#B18B38]" />
             </div>
 
-            <h2 className="mt-4 font-serif text-3xl leading-tight text-[#292521] sm:text-4xl md:text-5xl">
-              Vad våra kunder säger
+            <h2 className="mt-5 font-serif text-2xl leading-tight text-[#292521] sm:text-3xl md:text-4xl lg:text-[2.7rem]">
+              LÄS VAD VÅRA KUNDER TYCKER OM SINA BESÖK HOS DIANA BEAUTY.
             </h2>
 
-            <div className="mx-auto mt-5 h-px w-16 bg-[#B18B38]" />
-
-            <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-[#81786D]">
-              Varje kund är viktig. Här är några ord från kunder
-              som har besökt Diana Beauty.
-            </p>
+            <div className="mx-auto mt-6 h-px w-16 bg-[#B18B38]" />
           </div>
         </FadeIn>
 
